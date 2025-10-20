@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>图片压缩工具</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <meta name="description" content="本地离线运行的前端图片压缩工具，支持拖拽、批量、ZIP 下载。" />
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>图片压缩工具</h1>
+      <p class="subtitle">本地处理，不上传服务器</p>
+    </header>
+
+    <main class="container">
+      <section class="uploader" id="dropzone">
+        <div class="uploader-inner">
+          <div class="uploader-icon">📷</div>
+          <div class="uploader-text">拖拽图片到这里，或</div>
+          <label class="btn">
+            选择文件
+            <input id="file-input" type="file" accept="image/*" multiple hidden />
+          </label>
+          <div class="uploader-hint">支持 JPG、PNG、WebP，建议一次不超过 200 张</div>
+        </div>
+      </section>
+
+      <section class="controls">
+        <div class="control">
+          <label for="quality">质量（0.1-1.0）</label>
+          <input id="quality" type="range" min="0.1" max="1" step="0.05" value="0.8" />
+          <span id="quality-value">0.80</span>
+        </div>
+        <div class="control grid-2">
+          <div>
+            <label for="max-width">最大宽度(px)</label>
+            <input id="max-width" type="number" min="1" value="1920" />
+          </div>
+          <div>
+            <label for="max-height">最大高度(px)</label>
+            <input id="max-height" type="number" min="1" value="1080" />
+          </div>
+        </div>
+        <div class="control grid-2">
+          <div>
+            <label for="format">输出格式</label>
+            <select id="format">
+              <option value="original">跟随原图</option>
+              <option value="image/jpeg">JPEG</option>
+              <option value="image/webp">WebP</option>
+              <option value="image/png">PNG</option>
+            </select>
+          </div>
+          <div>
+            <label>
+              <input id="keep-exact-size" type="checkbox" /> 不缩放（仅压缩质量）
+            </label>
+          </div>
+        </div>
+        <div class="control actions">
+          <button id="compress-all" class="btn primary" disabled>压缩全部</button>
+          <button id="download-zip" class="btn" disabled>打包 ZIP 下载</button>
+          <span id="progress" class="progress" hidden></span>
+        </div>
+      </section>
+
+      <section class="list" id="list"></section>
+    </main>
+
+    <footer class="footer">⚡ 前端本地压缩 · 不出网 · 安全快捷</footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/pica@9.0.1/dist/pica.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+    <script src="./script.js"></script>
+  </body>
+  </html>
+
+
